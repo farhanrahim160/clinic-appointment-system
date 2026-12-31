@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const empty = { name: '', doctor: '', date: '', time: '' }
+const empty = { name: '', doctor: '', date: '', time: '' , phone_number: ''}
 
 export default function BookAppointment() {
   const [form, setForm] = useState(empty)
@@ -12,7 +12,7 @@ export default function BookAppointment() {
 
   function handleSubmit(e) {
     e.preventDefault()
-    setMessage(`Thank you ${form.name}. You chose ${form.doctor} on ${form.date} at ${form.time}.`)
+    setMessage(`Thank you ${form.name}. You chose ${form.doctor} on ${form.date} at ${form.time}.We will contact you on ${form.phone_number}.`)
     setForm(empty)
   }
 
@@ -29,6 +29,7 @@ export default function BookAppointment() {
         </select>
         <input type="date" name="date" value={form.date} onChange={handleChange} required />
         <input type="time" name="time" value={form.time} onChange={handleChange} required />
+        <input type="tel"  name="phone_number" placeholder="Phone Number " value={form.phone_number} onChange={handleChange} required />
         <button type="submit">Book</button>
       </form>
       <p>{message}</p>
