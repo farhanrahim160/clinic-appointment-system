@@ -1,3 +1,37 @@
+import { useState } from 'react'
+
+const empty = { name: '', doctor: '', date: '', time: '' }
+
 export default function BookAppointment() {
-  return <h1>Book Appointment</h1>
+  const [form, setForm] = useState(empty)
+  const [message, setMessage] = useState('')
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    setMessage(`Thank you ${form.name}. You chose ${form.doctor} on ${form.date} at ${form.time}.`)
+    setForm(empty)
+  }
+
+  return (
+    <div>
+      <h1>Book Appointment</h1>
+      <form onSubmit={handleSubmit}>
+        <input name="name" placeholder="Your name" value={form.name} onChange={handleChange} required />
+        <select name="doctor" value={form.doctor} onChange={handleChange} required>
+          <option value="">Select doctor</option>
+          <option>Dr. Ayesha Khan</option>
+          <option>Dr. Ali Raza</option>
+          <option>Dr. Farhan Rahim</option>
+        </select>
+        <input type="date" name="date" value={form.date} onChange={handleChange} required />
+        <input type="time" name="time" value={form.time} onChange={handleChange} required />
+        <button type="submit">Book</button>
+      </form>
+      <p>{message}</p>
+    </div>
+  )
 }
